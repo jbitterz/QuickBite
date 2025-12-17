@@ -1,0 +1,4 @@
+- [ ] Update app/Http/Controllers/Rider/RiderController.php: Change acceptOrder to set status to 'Out for Delivery', updateStatus to cycle 'Out for Delivery' -> 'Delivered'
+- [ ] Update app/Http/Controllers/DashboardController.php: Change queries to use 'Out for Delivery' instead of 'picked_up'/'delivering', 'Delivered' instead of 'delivered'
+- [ ] Update resources/views/dashboards/rider.blade.php: Update status display and button text to match new statuses
+- [ ] Test changes: Run php artisan serve, login as rider, accept order, update status, check dashboards
