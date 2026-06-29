@@ -16,6 +16,7 @@ class MenuItem extends Model
     protected $fillable = [
         'restaurant_id',
         'name',
+        'category',
         'price',
         'description',
         'image',

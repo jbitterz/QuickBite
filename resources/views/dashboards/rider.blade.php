@@ -108,7 +108,8 @@
                         <span>Delivery Progress</span>
                     </h2>
                     <div class="space-y-4 overflow-y-auto flex-1 pr-2">
-                        @forelse($pickedUpOrders as $order)
+                        {{-- Update this variable name in your Controller to match --}}
+                        @forelse($outForDeliveryOrders as $order)
                             <div class="bg-gray-100 p-5 rounded-xl">
                                 <div class="flex justify-between items-start mb-3">
                                     <div>
@@ -117,29 +118,19 @@
                                             Status: <span class="text-primary font-bold">{{ $order->status }}</span>
                                         </p>
                                     </div>
+
                                     <form action="{{ route('rider.updateStatus', $order->id) }}" method="POST">
                                         @csrf
                                         <button class="bg-success text-white px-4 py-2 rounded-xl hover:bg-green-600 text-base">
-                                            @if($order->status == 'picked_up')
-                                                Start Delivery
-                                            @elseif($order->status == 'delivering')
+                                            @if($order->status == 'Out for Delivery')
                                                 Mark as Delivered
                                             @endif
                                         </button>
                                     </form>
                                 </div>
-                                <div class="text-sm text-gray-600">
-                                    <p class="mb-1"><strong>Items:</strong>
-                                        @foreach($order->items as $item)
-                                            {{ $item->quantity }}x {{ $item->menuItem->name }}{{ !$loop->last ? ', ' : '' }}
-                                        @endforeach
-                                    </p>
-                                    <p class="mb-1"><strong>Pickup:</strong> {{ $order->items->first()->menuItem->restaurant->name }}</p>
-                                    <p><strong>Delivery to:</strong> {{ $order->user->address ?? 'No address provided' }}</p>
                                 </div>
-                            </div>
                         @empty
-                            <p class="text-gray-500 text-center py-8">No orders in progress.</p>
+                            <p class="text-gray-500 text-center py-8">No orders out for delivery.</p>
                         @endforelse
                     </div>
                 </div>

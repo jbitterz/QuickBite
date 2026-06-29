@@ -103,4 +103,64 @@ class RestaurantController extends Controller
         $order->update(['status' => 'preparing']);
         return redirect()->route('dashboard')->with('success', 'Order confirmed!');
     }
+
+    
+
+    public function showReports(Request $request)
+    {
+        $user = Auth::user();
+        $restaurantId = $user->restaurant->id;
+
+        // Get all unique categories for this restaurant
+        $categories = MenuItem::where('restaurant_id', $restaurantId)
+            ->distinct()
+            ->pluck('category')
+            ->sort();
+
+        // Get the selected category from the request (if any)
+        $selectedCategory = $request->get('category');
+
+        // Get all menu items for this restaurant
+        $menuItems = MenuItem::where('restaurant_id', $restaurantId)->get();
+
+        // Fetch pending orders with their items
+        $pendingOrders = Order::whereHas('items.menuItem', function($query) use ($restaurantId) {
+            $query->where('restaurant_id', $restaurantId);
+        })
+        ->with(['items.menuItem'])
+        ->where('status', 'pending')
+        ->get();
+
+        // Fetch confirmed orders with their items (status = Delivered = completed)
+        $confirmedOrders = Order::whereHas('items.menuItem', function($query) use ($restaurantId) {
+            $query->where('restaurant_id', $restaurantId);
+        })
+        ->with(['items.menuItem'])
+        ->where('status', 'Delivered')
+        ->get();
+
+        // Filter orders by category if a category is selected
+        if ($selectedCategory) {
+            $confirmedOrders = $confirmedOrders->filter(function($order) use ($selectedCategory) {
+                return $order->items->some(function($item) use ($selectedCategory) {
+                    return $item->menuItem->category === $selectedCategory;
+                });
+            });
+
+            $pendingOrders = $pendingOrders->filter(function($order) use ($selectedCategory) {
+                return $order->items->some(function($item) use ($selectedCategory) {
+                    return $item->menuItem->category === $selectedCategory;
+                });
+            });
+        }
+
+        return view('restaurant.reports', compact(
+            'confirmedOrders',
+            'pendingOrders',
+            'menuItems',
+            'categories',
+            'selectedCategory'
+        ));
+    }
+
 }

@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('status');
             $table->timestamp('date')->useCurrent(); // <-- default current timestamp
             $table->timestamps();
-            $table->string('payment_method')->nullable()->after('status'); 
+            $table->string('payment_method')->nullable(); 
         });
         
         

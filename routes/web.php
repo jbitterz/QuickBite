@@ -79,6 +79,8 @@ Route::middleware('auth')->group(function () {
 
     // Optional: List all menu items (if separate from dashboard)
     Route::get('/restaurant/menu', [RestaurantController::class, 'menu'])->name('restaurant.menu');
+
+    Route::get('/restaurant/reports', [RestaurantController::class, 'showReports'])->name('restaurant.reports');
 });
 
 // Rider Routes

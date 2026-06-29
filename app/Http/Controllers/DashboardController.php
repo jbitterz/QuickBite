@@ -68,11 +68,15 @@ class DashboardController extends Controller
                         ->latest()
                         ->get();
                 
-                    $pickedUpOrders = Order::where('rider_id', $user->rider->id)
-                        ->whereIn('status', ['picked_up', 'delivering'])
-                        ->with(['items.menuItem.restaurant', 'user'])
-                        ->latest()
-                        ->get();
+                $pickedUpOrders = Order::where('rider_id', $user->rider->id)
+                    // Add 'Out for Delivery' to this list
+                    ->whereIn('status', ['Out for Delivery', 'picked_up', 'delivering'])
+                    ->with(['items.menuItem.restaurant', 'user'])
+                    ->latest()
+                    ->get();
+
+                // Blade expects `$outForDeliveryOrders` — keep compatibility alias
+                $outForDeliveryOrders = $pickedUpOrders;
                 
                     // Fetch completed orders for delivery history
                     $deliveryHistory = Order::where('rider_id', $user->rider->id)
@@ -84,7 +88,7 @@ class DashboardController extends Controller
                     return view('dashboards.rider', compact(
                         'user',
                         'preparingOrders',
-                        'pickedUpOrders',
+                        'outForDeliveryOrders',
                         'deliveryHistory'
                     ));
             default:

@@ -13,7 +13,9 @@ class UserSeeder extends Seeder
 {
     public function run()
     {
-        // Seed Customer
+        /* =======================
+           CUSTOMER
+        ======================== */
         $customerUser = User::create([
             'name' => 'John Doe',
             'username' => 'john_customer',
@@ -23,6 +25,7 @@ class UserSeeder extends Seeder
             'phone' => '09171234567',
             'address' => '123 Customer St, Cityville',
         ]);
+
         Customer::create([
             'user_id' => $customerUser->id,
             'name' => $customerUser->name,
@@ -30,18 +33,15 @@ class UserSeeder extends Seeder
             'address' => $customerUser->address,
         ]);
 
-
-
-
-
-
-// Seed multiple Restaurant users
-         $restaurants = [
+        /* =======================
+           RESTAURANTS
+        ======================== */
+        $restaurants = [
             [
                 'name' => 'Pasta Palace',
                 'username' => 'pasta_palace',
                 'email' => 'pasta@example.com',
-                'phone' => '093824728747',
+                'phone' => '09382472874',
                 'address' => '555 Restaurant St, Frontville',
                 'image' => 'pastaplace.jpeg',
             ],
@@ -61,6 +61,38 @@ class UserSeeder extends Seeder
                 'address' => '999 Sushi Ave, Citytown',
                 'image' => 'sushicentral.jpg',
             ],
+            [
+                'name' => 'Grill House',
+                'username' => 'grill_house',
+                'email' => 'grill@example.com',
+                'phone' => '09181230001',
+                'address' => '101 Grill Road, Heat City',
+                'image' => 'grillhouse.jpg',
+            ],
+            [
+                'name' => 'Coffee Corner',
+                'username' => 'coffee_corner',
+                'email' => 'coffee@example.com',
+                'phone' => '09181230002',
+                'address' => '202 Brew Street, Bean Town',
+                'image' => 'coffeecorner.jpg',
+            ],
+            [
+                'name' => 'Pizza Hub',
+                'username' => 'pizza_hub',
+                'email' => 'pizza@example.com',
+                'phone' => '09181230003',
+                'address' => '303 Slice Ave, Cheesetown',
+                'image' => 'pizzahub.jpg',
+            ],
+            [
+                'name' => 'Fresh Bites',
+                'username' => 'fresh_bites',
+                'email' => 'fresh@example.com',
+                'phone' => '09181230004',
+                'address' => '404 Healthy Lane, Green City',
+                'image' => 'freshbites.jpg',
+            ],
         ];
 
         foreach ($restaurants as $rest) {
@@ -78,14 +110,13 @@ class UserSeeder extends Seeder
                 'name' => $restaurantUser->name,
                 'address' => $restaurantUser->address,
                 'owner_id' => $restaurantUser->id,
-                'image' => $rest['image'], // Make sure the file exists in storage/app/public/restaurant_images
+                'image' => $rest['image'],
             ]);
         }
 
-
-
-
-        // Seed Rider
+        /* =======================
+           RIDER
+        ======================== */
         $riderUser = User::create([
             'name' => 'Joey Rider',
             'username' => 'rider_joe',
@@ -95,6 +126,7 @@ class UserSeeder extends Seeder
             'phone' => '09179876543',
             'address' => 'Bisag Asa gud',
         ]);
+
         Rider::create([
             'user_id' => $riderUser->id,
             'vehicle_type' => 'Motorcycle',
